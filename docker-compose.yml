@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15
+    container_name: gardenia-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: asdmin
+      POSTGRES_DB: gardenia
+    ports:
+      - "5432:5432"
+    volumes:
+      - gardenia-data:/var/lib/postgresql/data
+
+volumes:
+  gardenia-data:
